@@ -1072,7 +1072,7 @@ body.scrolling-up .page-two-sheet {
     position: sticky;
     top: min(var(--bar-height), calc(var(--visible-viewport-height, 100dvh) - var(--underlay-height, 100dvh)));
     padding-top: 17px;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     margin-bottom: 0;
     overflow: visible;
   }
@@ -1082,12 +1082,27 @@ body.scrolling-up .page-two-sheet {
   }
 
   .first-page-underlay .extension-showcase {
-    margin: 0 auto 12px;
+    margin: 0 auto 8px;
   }
 
   .first-page-underlay .extension-live-preview {
+    height: clamp(116px, calc(var(--visible-viewport-height, 100dvh) * .18), 150px);
     background: transparent;
     border: 0;
+  }
+
+  .first-page-underlay .extension-live-controls {
+    top: 38px;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .first-page-underlay .extension-live-controls > .extension-shorts,
+  .first-page-underlay .extension-live-controls > .extension-auto-skip {
+    align-self: center;
   }
 
   .first-page-underlay .extension-live-preview.is-collapsed > .extension-toggle {
@@ -1100,7 +1115,7 @@ body.scrolling-up .page-two-sheet {
 
   .first-page-underlay h1 {
     margin: auto 0 0;
-    font-size: clamp(66px, 17vw, 92px);
+    font-size: clamp(44px, 13vw, 68px);
     white-space: normal;
   }
 
@@ -1113,7 +1128,15 @@ body.scrolling-up .page-two-sheet {
   }
 
   .underlay-tiles>div {
-    padding: 12px 12px 8px;
+    padding: 9px 12px 7px;
+  }
+
+  .underlay-tiles {
+    gap: 6px;
+  }
+
+  .underlay-tiles span {
+    font-size: clamp(14px, 4vw, 17px);
   }
 
   .underlay-tiles .zigzag-line {
@@ -1124,6 +1147,13 @@ body.scrolling-up .page-two-sheet {
   .underlay-tiles p {
     max-width: none;
     width: 100%;
+    margin-top: 5px;
+    font-size: clamp(11px, 3.1vw, 13px);
+    line-height: 1.4;
+  }
+
+  .underlay-tiles .zigzag-line {
+    margin-block: 6px 1px;
   }
 
   .page-two-sheet {
@@ -1338,7 +1368,7 @@ body.scrolling-up .site-footer {
   }
 
   .hero-subheading {
-    margin: 0 0 21px;
+    margin: 0 0 12px;
     font-size: var(--hero-subheading-size);
   }
 }
