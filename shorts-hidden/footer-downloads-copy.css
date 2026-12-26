@@ -394,6 +394,8 @@ h2 em {
   min-height: 0;
   padding: 12px;
   gap: 8px;
+  background: transparent;
+  border: 0;
 }
 
 .first-page-underlay .extension-live-controls {
@@ -1066,10 +1068,13 @@ body.scrolling-up .page-two-sheet {
 
   .first-page-underlay {
     height: auto;
-    min-height: calc(100svh - var(--bar-height));
+    min-height: calc(var(--visible-viewport-height, 100dvh) - var(--bar-height));
     position: sticky;
-    top: var(--bar-height);
+    top: min(var(--bar-height), calc(var(--visible-viewport-height, 100dvh) - var(--underlay-height, 100dvh)));
     padding-top: 17px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    margin-bottom: 0;
+    overflow: visible;
   }
 
   .first-page-underlay {
@@ -1077,17 +1082,34 @@ body.scrolling-up .page-two-sheet {
   }
 
   .first-page-underlay .extension-showcase {
-    margin: auto auto;
+    margin: 0 auto 12px;
+  }
+
+  .first-page-underlay .extension-live-preview {
+    background: transparent;
+    border: 0;
+  }
+
+  .first-page-underlay .extension-live-preview.is-collapsed > .extension-toggle {
+    top: calc(50% - 26px);
+  }
+
+  .first-page-underlay .preview-drag-hand {
+    top: calc(50% - 17px);
   }
 
   .first-page-underlay h1 {
-    margin: 0 0 25px;
+    margin: auto 0 0;
     font-size: clamp(66px, 17vw, 92px);
     white-space: normal;
   }
 
   .underlay-tiles {
     grid-template-columns: 1fr;
+  }
+
+  .first-page-underlay .underlay-lower {
+    margin-top: 0;
   }
 
   .underlay-tiles>div {
@@ -1329,21 +1351,22 @@ body.scrolling-up .site-footer {
 
 }
 
-/* The preview toggle stays inside its container while being dragged. */
+/* The toggle can move across the page after dragging starts. */
 .extension-live-preview > .extension-toggle {
   touch-action: none;
   user-select: none;
   cursor: grab;
 }
 
-.extension-live-preview.has-custom-position > .extension-toggle {
-  left: var(--toggle-left);
-  top: var(--toggle-top);
-  animation: none;
-  transform: none;
+.extension-toggle.is-page-positioned {
+  position: fixed;
+  z-index: 100;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
 }
 
-.extension-live-preview.is-dragging > .extension-toggle {
+.extension-toggle.is-page-positioned.is-dragging {
   cursor: grabbing;
   transition: none;
 }

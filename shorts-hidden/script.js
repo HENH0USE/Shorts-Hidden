@@ -111,6 +111,27 @@ function randomBauhausColor(previousColor, palette = bauhausPalette) {
 }
 
 const landingHeading = document.querySelector(".first-page-underlay h1");
+const landingUnderlay = document.querySelector(".first-page-underlay");
+if (landingUnderlay) {
+  const syncVisibleViewport = () => {
+    const viewport = window.visualViewport;
+    if (viewport && viewport.scale === 1) {
+      landingUnderlay.style.setProperty("--visible-viewport-height", `${viewport.height}px`);
+    } else {
+      landingUnderlay.style.removeProperty("--visible-viewport-height");
+    }
+  };
+  syncVisibleViewport();
+  window.visualViewport?.addEventListener("resize", syncVisibleViewport);
+  window.addEventListener("resize", syncVisibleViewport);
+}
+if (landingUnderlay && "ResizeObserver" in window) {
+  const syncUnderlayHeight = () => {
+    landingUnderlay.style.setProperty("--underlay-height", `${landingUnderlay.offsetHeight}px`);
+  };
+  syncUnderlayHeight();
+  new ResizeObserver(syncUnderlayHeight).observe(landingUnderlay);
+}
 if (landingHeading) {
   let previousHiddenColor;
   const hiddenLetters = [];
@@ -199,15 +220,15 @@ const cyclePreviewFont = (element) => {
   element.classList.toggle("yst-font-instrument");
 };
 
-// Keep the toggle draggable within the preview, including while collapsed.
+// Move the demo toggle across the viewport after a drag begins.
 let toggleDrag = null;
 let suppressToggleClick = false;
 
 function positionPreviewToggle(left, top) {
-  const maxLeft = Math.max(0, livePreview.clientWidth - liveToggle.offsetWidth);
-  const maxTop = Math.max(0, livePreview.clientHeight - liveToggle.offsetHeight);
-  livePreview.style.setProperty("--toggle-left", `${Math.min(maxLeft, Math.max(0, left))}px`);
-  livePreview.style.setProperty("--toggle-top", `${Math.min(maxTop, Math.max(0, top))}px`);
+  const maxLeft = Math.max(0, window.innerWidth - liveToggle.offsetWidth);
+  const maxTop = Math.max(0, window.innerHeight - liveToggle.offsetHeight);
+  liveToggle.style.left = `${Math.min(maxLeft, Math.max(0, left))}px`;
+  liveToggle.style.top = `${Math.min(maxTop, Math.max(0, top))}px`;
 }
 
 let dragDemoStarted = false;
@@ -248,13 +269,12 @@ liveToggle?.addEventListener("pointerdown", (event) => {
   stopDragDemo();
   suppressToggleClick = false;
   const rect = liveToggle.getBoundingClientRect();
-  const preview = livePreview.getBoundingClientRect();
   toggleDrag = {
     id: event.pointerId,
     x: event.clientX,
     y: event.clientY,
-    left: rect.left - preview.left - livePreview.clientLeft,
-    top: rect.top - preview.top - livePreview.clientTop,
+    left: rect.left,
+    top: rect.top,
     moved: false
   };
   liveToggle.setPointerCapture(event.pointerId);
@@ -271,7 +291,12 @@ liveToggle?.addEventListener("pointermove", (event) => {
     livePreview.classList.remove("is-dropping", "is-rising");
     liveToggle.onanimationend = null;
     liveToggle.style.transform = "";
-    livePreview.classList.add("has-custom-position", "is-dragging");
+    if (!liveToggle.classList.contains("is-page-positioned")) {
+      document.body.append(liveToggle);
+      liveToggle.classList.add("is-page-positioned");
+      liveToggle.setPointerCapture(event.pointerId);
+    }
+    liveToggle.classList.add("is-dragging");
   }
   positionPreviewToggle(toggleDrag.left + dx, toggleDrag.top + dy);
 });
@@ -279,7 +304,7 @@ liveToggle?.addEventListener("pointermove", (event) => {
 function finishPreviewDrag(event) {
   if (!toggleDrag || event.pointerId !== toggleDrag.id) return;
   toggleDrag = null;
-  livePreview.classList.remove("is-dragging");
+  liveToggle.classList.remove("is-dragging");
   if (liveToggle.hasPointerCapture(event.pointerId)) {
     liveToggle.releasePointerCapture(event.pointerId);
   }
@@ -289,10 +314,8 @@ liveToggle?.addEventListener("pointercancel", finishPreviewDrag);
 liveToggle?.addEventListener("lostpointercapture", finishPreviewDrag);
 
 window.addEventListener("resize", () => {
-  if (!livePreview?.classList.contains("has-custom-position")) return;
-  const style = livePreview.style;
-  positionPreviewToggle(parseFloat(style.getPropertyValue("--toggle-left")),
-    parseFloat(style.getPropertyValue("--toggle-top")));
+  if (!liveToggle?.classList.contains("is-page-positioned")) return;
+  positionPreviewToggle(parseFloat(liveToggle.style.left), parseFloat(liveToggle.style.top));
 });
 
 liveToggle?.addEventListener("click", (event) => {
@@ -306,7 +329,9 @@ liveToggle?.addEventListener("click", (event) => {
   const collapsed = !livePreview.classList.contains("is-collapsed");
   livePreview.classList.toggle("is-collapsed", collapsed);
   livePreview.classList.remove("is-dropping", "is-rising");
-  if (previewReducedMotion.matches) {
+  if (liveToggle.classList.contains("is-page-positioned")) {
+    liveToggle.style.transform = "";
+  } else if (previewReducedMotion.matches) {
     liveToggle.style.transform = "translateY(0)";
   } else {
     livePreview.classList.add(collapsed ? "is-dropping" : "is-rising");
