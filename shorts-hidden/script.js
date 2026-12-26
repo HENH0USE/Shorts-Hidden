@@ -112,19 +112,6 @@ function randomBauhausColor(previousColor, palette = bauhausPalette) {
 
 const landingHeading = document.querySelector(".first-page-underlay h1");
 const landingUnderlay = document.querySelector(".first-page-underlay");
-if (landingUnderlay) {
-  const syncVisibleViewport = () => {
-    const viewport = window.visualViewport;
-    if (viewport && viewport.scale === 1) {
-      landingUnderlay.style.setProperty("--visible-viewport-height", `${viewport.height}px`);
-    } else {
-      landingUnderlay.style.removeProperty("--visible-viewport-height");
-    }
-  };
-  syncVisibleViewport();
-  window.visualViewport?.addEventListener("resize", syncVisibleViewport);
-  window.addEventListener("resize", syncVisibleViewport);
-}
 if (landingUnderlay && "ResizeObserver" in window) {
   const syncUnderlayHeight = () => {
     landingUnderlay.style.setProperty("--underlay-height", `${landingUnderlay.offsetHeight}px`);

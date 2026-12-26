@@ -1010,7 +1010,9 @@ h2 em {
 
 @media (max-width: 760px) {
   .overlap-stage::after {
-    background-size: 450px 300px;
+    inset: 0;
+    transform: none;
+    background: url("bauhaus-mobile-fixed.svg") left top / 100% 100% no-repeat var(--background);
   }
 
   .page-two-sheet {
@@ -1068,9 +1070,9 @@ body.scrolling-up .page-two-sheet {
 
   .first-page-underlay {
     height: auto;
-    min-height: calc(var(--visible-viewport-height, 100dvh) - var(--bar-height));
+    min-height: calc(100svh - var(--bar-height));
     position: sticky;
-    top: min(var(--bar-height), calc(var(--visible-viewport-height, 100dvh) - var(--underlay-height, 100dvh)));
+    top: min(var(--bar-height), calc(100svh - var(--underlay-height, 100svh)));
     padding-top: 17px;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     margin-bottom: 0;
@@ -1086,7 +1088,7 @@ body.scrolling-up .page-two-sheet {
   }
 
   .first-page-underlay .extension-live-preview {
-    height: clamp(116px, calc(var(--visible-viewport-height, 100dvh) * .18), 150px);
+    height: clamp(116px, 18svh, 150px);
     background: transparent;
     border: 0;
   }

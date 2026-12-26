@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs><pattern id="diagonal-tiles" width="1080" height="720" patternUnits="userSpaceOnUse" patternTransform="rotate(45) scale(0.4166667)">
+<svg x="0" y="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<g id="leaf"><rect x="0" y="0" width="180" height="180" fill="#da0000"/><path d="M88 88C40 88 8 58 8 8C58 8 88 40 88 88Z" fill="#f4c600"/><path d="M92 88C92 40 122 8 172 8C172 58 140 88 92 88Z" fill="#f4c600"/><path d="M88 172C40 172 8 142 8 92C58 92 88 124 88 172Z" fill="#f4c600"/><path d="M92 172C92 124 122 92 172 92C172 142 140 172 92 172Z" fill="#f4c600"/></g>
+<g id="arch"><rect x="0" y="0" width="180" height="180" fill="#202222"/><path d="M18 180V90a72 72 0 0 1 144 0v90Z" fill="#ffffff"/><circle cx="90" cy="92" r="33" fill="#2f68b7"/></g>
+<g id="check"><rect x="0" y="0" width="180" height="180" fill="#73c080"/><rect x="90" y="0" width="90" height="90" fill="#202222"/><rect x="0" y="90" width="90" height="90" fill="#202222"/></g>
+<g id="tri"><rect x="0" y="0" width="180" height="180" fill="#da0000"/><path d="M0 0L180 90L0 180Z" fill="#2f68b7"/></g>
+<g id="ptri"><rect x="0" y="0" width="180" height="180" fill="#ffffff"/><path d="M0 0L180 90L0 180Z" fill="#e794cb"/></g>
+<g id="moon"><rect x="0" y="0" width="180" height="180" fill="#2f68b7"/><circle cx="90" cy="90" r="57" fill="#ffffff"/><path d="M49.7 130.3A57 57 0 0 1 130.3 49.7Z" fill="#73c080"/></g>
+<g id="star"><rect x="0" y="0" width="180" height="180" fill="#f4c600"/><path d="M90 27v126M27 90h126M45 45l90 90M135 45l-90 90" stroke="#2f68b7" stroke-width="13" fill="none"/></g>
+<g id="arc"><rect x="0" y="0" width="180" height="180" fill="#2f68b7"/><path d="M0 180A180 180 0 0 1 180 0V180Z" fill="#e794cb"/><path d="M84 180A96 96 0 0 1 180 84V180Z" fill="#ffffff"/></g>
+<g id="qtr"><rect x="0" y="0" width="180" height="180" fill="#e794cb"/><path d="M0 0H180V180A180 180 0 0 1 0 0Z" fill="#2f68b7"/><path d="M84 0H180V96A96 96 0 0 1 84 0Z" fill="#ffffff"/></g>
+<g id="diam"><rect x="0" y="0" width="180" height="180" fill="#ffffff"/><path d="M90 22L158 90L90 158L22 90Z" fill="#73c080"/><path d="M90 52L128 90L90 128L52 90Z" fill="#f4c600"/></g>
+<g id="lines"><rect x="0" y="0" width="180" height="180" fill="#f4c600"/><rect x="90" y="0" width="90" height="180" fill="#202222"/><rect x="36" y="60" width="108" height="12" fill="#ffffff"/><rect x="36" y="84" width="108" height="12" fill="#ffffff"/><rect x="36" y="108" width="108" height="12" fill="#ffffff"/></g>
+<g id="sq"><rect x="0" y="0" width="180" height="180" fill="#da0000"/><rect x="36" y="36" width="108" height="108" fill="#ffffff"/></g>
+<g id="steps"><rect x="0" y="0" width="180" height="180" fill="#2f68b7"/><path d="M0 0H48V48H96V96H144V144H180V180H0Z" fill="#202222"/></g>
+</defs>
+<use href="#leaf" x="0" y="0"/>
+<use href="#arch" x="180" y="0"/>
+<use href="#steps" x="360" y="0"/>
+<use href="#sq" x="540" y="0"/>
+<use href="#qtr" x="720" y="0"/>
+<use href="#moon" x="900" y="0"/>
+<use href="#check" x="0" y="180"/>
+<use href="#tri" x="180" y="180"/>
+<use href="#ptri" x="360" y="180"/>
+<use href="#lines" x="540" y="180"/>
+<use href="#star" x="720" y="180"/>
+<use href="#diam" x="900" y="180"/>
+<use href="#arc" x="0" y="360"/>
+<use href="#star" x="180" y="360"/>
+<use href="#diam" x="360" y="360"/>
+<use href="#leaf" x="540" y="360"/>
+<use href="#check" x="720" y="360"/>
+<use href="#tri" x="900" y="360"/>
+<use href="#sq" x="0" y="540"/>
+<use href="#qtr" x="180" y="540"/>
+<use href="#moon" x="360" y="540"/>
+<use href="#arch" x="540" y="540"/>
+<use href="#arc" x="720" y="540"/>
+<use href="#steps" x="900" y="540"/>
+</svg>
+</pattern></defs>
+<rect width="100%" height="100%" fill="url(#diagonal-tiles)"/>
+</svg>
