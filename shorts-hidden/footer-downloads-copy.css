@@ -1088,23 +1088,27 @@ body.scrolling-up .page-two-sheet {
   }
 
   .first-page-underlay .extension-live-preview {
-    height: clamp(116px, 18svh, 150px);
+    height: 182px;
     background: transparent;
     border: 0;
   }
 
+  .first-page-underlay .extension-live-preview.is-collapsed {
+    height: clamp(116px, 18svh, 150px);
+  }
+
   .first-page-underlay .extension-live-controls {
-    top: 38px;
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
+    top: 54px;
+    width: min(100%, 278px);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
   }
 
   .first-page-underlay .extension-live-controls > .extension-shorts,
   .first-page-underlay .extension-live-controls > .extension-auto-skip {
-    align-self: center;
+    align-self: flex-end;
   }
 
   .first-page-underlay .extension-live-preview.is-collapsed > .extension-toggle {
