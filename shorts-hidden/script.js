@@ -10,6 +10,16 @@ if (pageTwoSheet && "IntersectionObserver" in window && !window.matchMedia("(pre
 }
 
 const footerPanel = document.querySelector(".site-footer");
+const workDate = document.querySelector("#work-date");
+if (workDate) {
+  const updateWorkDate = () => {
+    const now = new Date();
+    workDate.dateTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    workDate.textContent = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(now);
+  };
+  updateWorkDate();
+  window.setInterval(updateWorkDate, 60_000);
+}
 if (footerPanel) {
   let previousScrollY = window.scrollY;
   let scrollEndTimer;
