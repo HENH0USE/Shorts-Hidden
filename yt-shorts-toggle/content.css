@@ -1,0 +1,181 @@
+/* Hide Shorts everywhere when the toggle is on */
+html.yst-hide ytd-rich-shelf-renderer[is-shorts],
+html.yst-hide ytd-reel-shelf-renderer,
+html.yst-hide grid-shelf-view-model,
+html.yst-hide ytm-shorts-lockup-view-model,
+html.yst-hide ytm-shorts-lockup-view-model-v2,
+html.yst-hide ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.yst-hide ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.yst-hide ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.yst-hide ytd-video-renderer:has(a[href^="/shorts/"]),
+html.yst-hide ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.yst-hide ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.yst-hide yt-lockup-view-model:has(a[href^="/shorts/"]),
+html.yst-hide yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* The static overlay button */
+#yst-button,
+#yst-auto-skip {
+  position: fixed;
+  right: 16px;
+  bottom: 100px;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  width: 160px;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  font: 500 14px/1 "JetBrains Mono", monospace;
+  color: #fff;
+  background: #cc0000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+#yst-auto-skip { bottom: 58px; padding: 0 4px; }
+#yst-button:hover, #yst-auto-skip:hover { opacity: 1; }
+#yst-button.yst-off, #yst-auto-skip.yst-off { background: #3a3a3a; }
+#yst-auto-skip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+
+/* Topic search controls */
+#yst-topic-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#yst-topic-input {
+  box-sizing: border-box;
+  width: 112px;
+  max-width: calc(100vw - 198px);
+  height: 36px;
+  min-width: 0;
+  transition: width 0.12s ease-out;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  outline: none;
+  color: #fff;
+  background: #3a3a3a;
+  font: 500 13px/1 "JetBrains Mono", monospace;
+}
+#yst-topic-input::placeholder { color: #c8c8c8; }
+#yst-topic-input::-webkit-search-cancel-button {
+  -webkit-appearance: searchfield-cancel-button;
+  filter: brightness(0) saturate(100%) invert(12%) sepia(100%) saturate(6280%) hue-rotate(356deg) brightness(82%) contrast(116%);
+  cursor: pointer;
+}
+#yst-topic-input:focus-visible { border-color: #fff; }
+#yst-topic-button {
+  box-sizing: border-box;
+  width: 160px;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  background: #3a3a3a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font: 500 14px/1 "JetBrains Mono", monospace;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.15s;
+}
+#yst-topic-button:hover { opacity: 1; }
+#yst-topic-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+
+/* Cycle each extension button between mono and regular serif */
+#yst-button.yst-font-instrument,
+#yst-auto-skip.yst-font-instrument,
+#yst-topic-button.yst-font-instrument,
+#yst-topic-input.yst-font-instrument {
+  font-family: "Instrument Serif", serif !important;
+  /* YouTube uses a 10px root size, so 1.6rem renders at about 16px. */
+  font-size: 1.6rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+}
+
+
+/* Compact toggle stays visible while the other controls are collapsed */
+#yst-controls-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 142px;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  background: #3a3a3a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font: 500 18px/1 "JetBrains Mono", monospace;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  opacity: 0.9;
+  transform: translateY(0);
+  transition: opacity 0.15s;
+}
+#yst-controls-toggle:hover { opacity: 1; }
+#yst-controls-toggle.yst-dragging {
+  cursor: grabbing;
+  opacity: 1;
+  transition: none;
+}
+html.yst-controls-ready.yst-controls-collapsed #yst-controls-toggle.yst-custom-position,
+html.yst-controls-ready:not(.yst-controls-collapsed) #yst-controls-toggle.yst-custom-position {
+  animation: none !important;
+  transform: none !important;
+}
+html.yst-controls-collapsed #yst-button,
+html.yst-controls-collapsed #yst-auto-skip,
+html.yst-controls-collapsed #yst-topic-controls {
+  display: none !important;
+}
+
+
+@keyframes yst-controls-drop {
+  0% { transform: translateY(0); }
+  42% { transform: translateY(12px); animation-timing-function: cubic-bezier(.55, .05, .67, .19); }
+  78% { transform: translateY(132px); animation-timing-function: cubic-bezier(.25, .46, .45, .94); }
+  89% { transform: translateY(122px); }
+  100% { transform: translateY(126px); }
+}
+@keyframes yst-controls-rise {
+  0% { transform: translateY(126px); }
+  72% { transform: translateY(-3px); }
+  88% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+html.yst-controls-ready.yst-controls-collapsed #yst-controls-toggle {
+  animation: yst-controls-drop 0.54s both;
+}
+html.yst-controls-ready:not(.yst-controls-collapsed) #yst-controls-toggle {
+  animation: yst-controls-rise 0.4s cubic-bezier(.2, .75, .25, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.yst-controls-ready #yst-controls-toggle { animation: none !important; }
+  html.yst-controls-collapsed #yst-controls-toggle { transform: translateY(126px); }
+}

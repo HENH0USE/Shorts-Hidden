@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Shorts Hidden",
+  "version": "1.0.0",
+  "description": "Tucks YouTube Shorts away and adds topic search controls to your homepage.",
+  "icons": {
+    "16": "icons/shorts-hidden-16.png",
+    "32": "icons/shorts-hidden-32.png",
+    "48": "icons/shorts-hidden-48.png",
+    "128": "icons/shorts-hidden-128.png"
+  },
+  "action": {
+    "default_title": "Shorts Hidden",
+    "default_icon": {
+      "16": "icons/shorts-hidden-16.png",
+      "32": "icons/shorts-hidden-32.png",
+      "48": "icons/shorts-hidden-48.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "debugger"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "security.js",
+        "topic-search.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "incognito": "spanning"
+}

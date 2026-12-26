@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-yst-preview>
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Buttons Preview</title>
+  <link id="yst-font-preconnect-google" rel="preconnect" href="https://fonts.googleapis.com">
+  <link id="yst-font-preconnect-gstatic" rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="yst-font-jetbrains-mono" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link id="yst-font-instrument-serif" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <!-- Loads the real stylesheet and script, so edits to either show up here -->
+  <link rel="stylesheet" href="yt-shorts-toggle/content.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #0f0f0f;
+      color: #aaa;
+      font-family: Arial, sans-serif;
+    }
+    .hint { padding: 24px; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="hint">
+    Preview of the Shorts toggle, random-video button, topic picker, and controls collapse toggle.<br>
+    Use this page to adjust their position and styling; the random buttons use YouTube videos when the extension runs on YouTube.<br>
+    Edit <code>yt-shorts-toggle/content.css</code> or <code>content.js</code> and save to see changes.
+  </div>
+
+  <!-- The real extension script adds the button -->
+  <script src="yt-shorts-toggle/security.js"></script>
+  <script src="yt-shorts-toggle/topic-search.js"></script>
+  <script src="yt-shorts-toggle/content.js"></script>
+</body>
+</html>

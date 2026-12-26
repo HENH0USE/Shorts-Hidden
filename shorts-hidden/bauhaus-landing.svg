@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="Asymmetrical Bauhaus geometric composition">
+  <defs>
+    <clipPath id="arch"><path d="M930 510V275a235 235 0 0 1 470 0v235Z"/></clipPath>
+    <clipPath id="diagonal"><path d="M960 900 1440 420v245L1205 900Z"/></clipPath>
+    <pattern id="stripes" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v18" stroke="#111" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <path fill="#F7EBDD" d="M0 0h1440v900H0z"/>
+  <!-- Large offset rings and a second, cropped arch -->
+  <g clip-path="url(#arch)">
+    <path fill="#111" d="M930 40h470v470H930z"/>
+    <g fill="none" stroke="#E62117" stroke-width="23">
+      <circle cx="1165" cy="275" r="221"/><circle cx="1165" cy="275" r="174"/>
+      <circle cx="1165" cy="275" r="127"/><circle cx="1165" cy="275" r="80"/>
+    </g>
+    <path fill="#A80F12" d="M930 405h235v105H930z"/>
+  </g>
+  <g fill="none" stroke="#A80F12" stroke-width="3">
+    <circle cx="-38" cy="856" r="260"/><circle cx="-38" cy="856" r="233"/>
+    <circle cx="-38" cy="856" r="206"/><circle cx="-38" cy="856" r="179"/>
+  </g>
+  <path fill="#E62117" d="M0 900V750l150 150Z"/>
+  <!-- Diagonal blocks and radial wedges -->
+  <path fill="#A80F12" d="M960 900 1440 420v245L1205 900Z"/>
+  <g clip-path="url(#diagonal)"><path fill="url(#stripes)" d="M1160 660h280v240h-280z"/></g>
+  <path fill="#E62117" d="M1440 580v320h-320Z"/>
+  <path fill="#252525" d="M1440 900h-240l240-240Z"/>
+  <path fill="#E62117" d="M845 0h160L845 160Z"/>
+  <path fill="#111" d="M845 160 1005 0v75l-160 160Z"/>
+  <g transform="translate(785 675)">
+    <circle r="83" fill="#252525"/>
+    <path fill="#E62117" d="M0 0v-83a83 83 0 0 1 83 83Z"/>
+    <path fill="#A80F12" d="M0 0h83a83 83 0 0 1-83 83Z"/>
+    <path fill="#F7EBDD" d="M0 0v83a83 83 0 0 1-83-83Z"/>
+  </g>
+  <!-- Uneven clusters of dots -->
+  <g fill="#111">
+    <circle cx="685" cy="75" r="5"/><circle cx="711" cy="59" r="3"/><circle cx="740" cy="80" r="7"/>
+    <circle cx="700" cy="103" r="4"/><circle cx="729" cy="115" r="3"/><circle cx="765" cy="105" r="5"/>
+    <circle cx="681" cy="134" r="3"/><circle cx="713" cy="143" r="6"/><circle cx="754" cy="143" r="3"/>
+    <circle cx="890" cy="561" r="4"/><circle cx="916" cy="546" r="7"/><circle cx="945" cy="571" r="3"/>
+    <circle cx="906" cy="594" r="5"/><circle cx="935" cy="611" r="4"/><circle cx="961" cy="592" r="6"/>
+  </g>
+  <g fill="none" stroke="#252525" stroke-width="2">
+    <path d="M0 220h420L640 0M0 235h426L660 0M410 900l210-210h95"/>
+  </g>
+</svg>
