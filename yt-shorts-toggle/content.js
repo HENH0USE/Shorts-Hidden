@@ -3,6 +3,7 @@
   const PREVIEW_MODE = ROOT.hasAttribute("data-yst-preview");
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let hidden = true; // default: Shorts hidden
+  let controlsChanged = false;
   let autoSkipAds = false;
   const skipClickTimes = new WeakMap();
 
@@ -295,6 +296,18 @@
     document.fonts?.ready.then(() => resizeTopicInput(input));
   }
 
+  function updateControlsToggle(collapsed) {
+    ROOT.classList.toggle("yst-controls-collapsed", collapsed);
+    const toggle = document.getElementById("yst-controls-toggle");
+    if (!toggle) return;
+    toggle.textContent = collapsed ? "+" : "−";
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.setAttribute("aria-label", collapsed ? "Show extension controls" : "Hide extension controls");
+    toggle.title = collapsed
+      ? "Drag to move; click to show extension controls"
+      : "Drag to move; click to hide extension controls";
+  }
+
   function addControlsToggle() {
     let toggle = document.getElementById("yst-controls-toggle");
     if (toggle || !document.body) return;
@@ -411,16 +424,16 @@
       }
       cycleButtonFont(toggle);
       cycleTopicFont();
-      const collapsed = ROOT.classList.toggle("yst-controls-collapsed");
+      controlsChanged = true;
+      const collapsed = !ROOT.classList.contains("yst-controls-collapsed");
       ROOT.classList.add("yst-controls-ready");
-      toggle.textContent = collapsed ? "+" : "−";
-      toggle.setAttribute("aria-expanded", String(!collapsed));
-      toggle.setAttribute("aria-label", collapsed ? "Show extension controls" : "Hide extension controls");
-      toggle.title = collapsed
-        ? "Drag to move; click to show extension controls"
-        : "Drag to move; click to hide extension controls";
+      updateControlsToggle(collapsed);
+      if (typeof chrome !== "undefined" && chrome.storage?.local) {
+        chrome.storage.local.set({ controlsCollapsed: collapsed });
+      }
     });
     document.body.appendChild(toggle);
+    updateControlsToggle(ROOT.classList.contains("yst-controls-collapsed"));
   }
 
   function addGoogleFontLinks() {
@@ -488,7 +501,10 @@
   }
 
   try {
-    chrome.storage.local.get(["shortsHidden", "autoSkipAds"], (res) => {
+    chrome.storage.local.get(["shortsHidden", "autoSkipAds", "controlsCollapsed"], (res) => {
+      if (!controlsChanged && typeof res.controlsCollapsed === "boolean") {
+        updateControlsToggle(res.controlsCollapsed);
+      }
       if (typeof res.shortsHidden === "boolean") hidden = res.shortsHidden;
       autoSkipAds = res.autoSkipAds !== false;
       apply();
