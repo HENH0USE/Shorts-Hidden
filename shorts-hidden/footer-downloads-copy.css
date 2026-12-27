@@ -1614,3 +1614,50 @@ body.scrolling-up .site-footer {
     font-size: 14px;
   }
 }
+
+.setup-guide {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px 0 20px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 0;
+  background: conic-gradient(from 35deg, var(--deep) 0 25%, var(--youtube-red) 25% 50%, var(--deep) 50% 75%, var(--primary) 75% 100%);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  color: var(--deep);
+}
+
+.setup-guide::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: var(--background);
+  clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 21px, 100% 100%, 21px 100%, 0 calc(100% - 21px));
+}
+
+.setup-guide h2 {
+  margin: 12px 0 10px;
+  font: 400 var(--card-heading-size)/.95 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.setup-guide ol,
+.setup-guide p {
+  color: rgba(36, 35, 33, .72);
+  font: 400 .8rem/1.6 "DM Mono", monospace;
+}
+
+.setup-guide ol {
+  margin: 0;
+  padding-left: 1.7em;
+}
+
+.setup-guide li + li {
+  margin-top: 6px;
+}
+
+.setup-guide p {
+  margin: 14px 0 0;
+}
