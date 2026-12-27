@@ -1464,7 +1464,9 @@ body.scrolling-up .site-footer {
 }
 
 .extension-toggle.is-page-positioned {
-  position: fixed;
+  position: absolute;
+  right: auto;
+  bottom: auto;
   z-index: 100;
   touch-action: none;
   user-select: none;

@@ -217,15 +217,18 @@ const cyclePreviewFont = (element) => {
   element.classList.toggle("yst-font-instrument");
 };
 
-// Move the demo toggle across the viewport after a drag begins.
+// Keep the demo toggle inside the landing section while dragging.
+const previewLanding = document.querySelector(".first-page-underlay");
 let toggleDrag = null;
 let suppressToggleClick = false;
 
 function positionPreviewToggle(left, top) {
-  const maxLeft = Math.max(0, window.innerWidth - liveToggle.offsetWidth);
-  const maxTop = Math.max(0, window.innerHeight - liveToggle.offsetHeight);
-  liveToggle.style.left = `${Math.min(maxLeft, Math.max(0, left))}px`;
-  liveToggle.style.top = `${Math.min(maxTop, Math.max(0, top))}px`;
+  if (!previewLanding || !liveToggle) return;
+  const bounds = previewLanding.getBoundingClientRect();
+  const maxLeft = Math.max(0, previewLanding.clientWidth - liveToggle.offsetWidth);
+  const maxTop = Math.max(0, previewLanding.clientHeight - liveToggle.offsetHeight);
+  liveToggle.style.left = `${Math.min(maxLeft, Math.max(0, left - bounds.left))}px`;
+  liveToggle.style.top = `${Math.min(maxTop, Math.max(0, top - bounds.top))}px`;
 }
 
 let dragDemoStarted = false;
@@ -289,7 +292,7 @@ liveToggle?.addEventListener("pointermove", (event) => {
     liveToggle.onanimationend = null;
     liveToggle.style.transform = "";
     if (!liveToggle.classList.contains("is-page-positioned")) {
-      document.body.append(liveToggle);
+      previewLanding.append(liveToggle);
       liveToggle.classList.add("is-page-positioned");
       liveToggle.setPointerCapture(event.pointerId);
     }
@@ -312,7 +315,8 @@ liveToggle?.addEventListener("lostpointercapture", finishPreviewDrag);
 
 window.addEventListener("resize", () => {
   if (!liveToggle?.classList.contains("is-page-positioned")) return;
-  positionPreviewToggle(parseFloat(liveToggle.style.left), parseFloat(liveToggle.style.top));
+  const rect = liveToggle.getBoundingClientRect();
+  positionPreviewToggle(rect.left, rect.top);
 });
 
 liveToggle?.addEventListener("click", (event) => {
