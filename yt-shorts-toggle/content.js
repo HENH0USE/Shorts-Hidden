@@ -300,7 +300,7 @@
     ROOT.classList.toggle("yst-controls-collapsed", collapsed);
     const toggle = document.getElementById("yst-controls-toggle");
     if (!toggle) return;
-    toggle.textContent = collapsed ? "+" : "−";
+    toggle.classList.toggle("yst-is-collapsed", collapsed);
     toggle.setAttribute("aria-expanded", String(!collapsed));
     toggle.setAttribute("aria-label", collapsed ? "Show extension controls" : "Hide extension controls");
     toggle.title = collapsed
@@ -316,7 +316,10 @@
     toggle.id = "yst-controls-toggle";
     toggle.type = "button";
     // EDIT SHOW/HIDE TOGGLE WORDS here: symbols and accessibility text for both states.
-    toggle.textContent = "−";
+    const symbol = document.createElement("span");
+    symbol.className = "yst-toggle-symbol";
+    symbol.setAttribute("aria-hidden", "true");
+    toggle.appendChild(symbol);
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Hide extension controls");
     toggle.setAttribute("aria-description", "Drag to move this toggle anywhere on screen.");
