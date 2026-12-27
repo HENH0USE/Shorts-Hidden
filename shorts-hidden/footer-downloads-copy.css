@@ -1661,3 +1661,40 @@ body.scrolling-up .site-footer {
 .setup-guide p {
   margin: 14px 0 0;
 }
+
+.control-card .control-copy h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.control-card .control-copy h3::before {
+  content: "";
+  --shape-size: calc(var(--hero-subheading-size) * .33 + 2px);
+  flex: 0 0 var(--shape-size);
+  width: var(--shape-size);
+  height: var(--shape-size);
+  background: var(--deep);
+}
+
+.control-card:nth-child(1) .control-copy h3::before {
+  border-radius: 50% 50% 0 0;
+}
+
+.control-card:nth-child(2) .control-copy h3::before {
+  border-radius: 50%;
+}
+
+.control-card:nth-child(3) .control-copy h3::before {
+  --shape-size: calc(var(--hero-subheading-size) * .33 + 4px);
+  clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 35%);
+}
+
+.control-card:nth-child(4) .control-copy h3::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.control-card:hover .control-copy h3::before {
+  background: #fff;
+}
+
