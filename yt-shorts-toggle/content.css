@@ -102,8 +102,7 @@ html.yst-hide yt-tab-shape[tab-title="Shorts"] {
 /* Cycle each extension button between mono and regular serif */
 #yst-button.yst-font-instrument,
 #yst-auto-skip.yst-font-instrument,
-#yst-topic-button.yst-font-instrument,
-#yst-topic-input.yst-font-instrument {
+#yst-topic-button.yst-font-instrument {
   font-family: "Instrument Serif", serif !important;
   /* YouTube uses a 10px root size, so 1.6rem renders at about 16px. */
   font-size: 1.6rem !important;

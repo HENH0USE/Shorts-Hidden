@@ -53,15 +53,6 @@
     btn.classList.toggle("yst-font-instrument", mode === 1);
   }
 
-  function cycleTopicFont() {
-    const input = document.getElementById("yst-topic-input");
-    if (!input) return;
-    const mode = ((Number(input.dataset.ystFontMode) || 0) + 1) % 2;
-    input.dataset.ystFontMode = String(mode);
-    input.classList.toggle("yst-font-instrument", mode === 1);
-    resizeTopicInput(input);
-  }
-
   function resizeTopicInput(input = document.getElementById("yst-topic-input")) {
     if (!input) return;
     const styles = window.getComputedStyle(input);
@@ -278,14 +269,12 @@
     button.addEventListener("click", () => {
       animatePress(button);
       cycleButtonFont(button);
-      cycleTopicFont();
       startTopicPick();
     });
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
         cycleButtonFont(button);
-        cycleTopicFont();
         startTopicPick();
       }
     });
@@ -426,7 +415,6 @@
         return;
       }
       cycleButtonFont(toggle);
-      cycleTopicFont();
       controlsChanged = true;
       const collapsed = !ROOT.classList.contains("yst-controls-collapsed");
       ROOT.classList.add("yst-controls-ready");
@@ -470,7 +458,6 @@
       btn.addEventListener("click", () => {
         animatePress(btn);
         cycleButtonFont(btn);
-        cycleTopicFont();
         hidden = !hidden;
         try { chrome.storage.local.set({ shortsHidden: hidden }); } catch (e) {}
         apply();
